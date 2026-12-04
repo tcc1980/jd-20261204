@@ -1,0 +1,21 @@
+name: JD Daily Check-in
+on:
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run JD daily sign-in
+        env:
+          JD_COOKIE: ${{ secrets.JD_COOKIE }}
+          JD_DELAY_MAX: '0'
+        run: python3 jd_daily.py
